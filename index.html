@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Charlotte Forel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <meta name="description" content="Charlotte Forel. Projets, à propos, contact.">
+  <link rel="icon" type="image/png" href="fav.jpg.png" />
+  <link rel="stylesheet" href="index.css">
+
+  <script src="index.js"></script>
+
+</head> 
+
+
+<body>
+  <div id="spotlight"></div>
+  <a class="skip-link" href="#main">Aller au contenu</a>  
+
+  <header class="site-header">
+  <div class="container header-inner">
+    <nav class="nav">
+      <a class="logo" href="#">Charlotte Forel</a>
+      <ul class="nav-links" role="list">
+        <li><a href="#about">About me</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#personal">Personal</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" aria-label="Toggle theme">☀️</button>
+    </nav>
+  </div>
+</header>
+
+  <main id="main">
+    <section class="hero container">
+      <div class="hero-inner">
+        <p class="intro-pre">Hello, my name is</p>
+        <h1 class="hero-title">Charlotte Forel<span class="accent">.</span></h1>
+        <p class="hero-sub">I am a bachelor student in Sustainable Sciences. I am looking for a 3-months internship, starting in March 2026.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn ghost" href="#contact">Contact me</a>
+        </div>
+        <ul class="hero-meta">
+          <li>Paris • France</li>
+          <li>Open to work</li>
+        </ul>
+      </div>
+
+      <div class="hero-image" aria-hidden="true">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" class="frame-svg">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="var(--accent)"/>
+              <stop offset="1" stop-color="var(--accent-2)"/>
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" rx="12" fill="url(#g)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section about container">
+      <h2>About me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I am currently studying in the Sciences for a Sustainable World bachelor program at University PSL in Paris, an interdisciplinary curriculum dedicated to sustainability challenges, that combines mathematics and data science, naturak and life sciences, as well as economics and social sciences. This training allows me to analyse the impacts of human activities on the planet and society at local, regional and global scales.</p>
+        </div>
+        <div class="about-stats">
+          <dl>
+            <div>
+              <dt>Computer skills:</dt>
+              <dd>Python</dd>
+              <dd>HTML</dd>
+              <dd>CSS</dd>
+            </div>
+            <div>
+              <dt>Languages:</dt>
+              <dd>French</dd>
+              <dd>English</dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd><a href="mailto:votre.email@example.com">forel.charlotte@gmail.com</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section project container">
+      <h2>Education</h2>
+      <div class="education-grid">
+        <article class="project-card">
+      <div class="project-card-media">
+        <img src="smd.png" alt="Licence Sciences pour un Monde Durable" class="project-thumb">
+      </div>
+      <div class="project-card-body">
+        <h3 class="project-title">Licence Sciences pour un Monde Durable</h3>
+        <p class="project-desc">PSL Research University, Paris</p>
+        <p class="project-desc">Interdisciplinary bachelor dedicated to the environmental problems.</p>
+        <div class="project-links">
+          <a class="link" href="https://psl.eu/formation/sciences-monde-durable" rel="noopener">Website</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+    <!-- Experience -->
+    <section id="experience" class="section project container">
+      <h2>Experience</h2>
+      <div class="projects-grid">
+        <!-- Project card (dupliquer pour ajouter des projets) -->
+        <article class="project-card">
+          <div class="project-card-media">
+            <img src="lab.jpeg" alt="Research internship" class="project-thumb">
+          </div>
+          <div class="project-card-body">
+            <h3 class="project-title">Research internship</h3>
+            <p class="project-desc">Laboratory of Social Psychology</p>
+            <p class="project-desc">March - June 2025</p>
+            <div class="project-links">
+              <a class="link" href="https://osf.io/6dkqc/registrations" rel="noopener">More info</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- exemple supplémentaire -->
+        <article class="project-card">
+          <div class="project-card-media">
+            <img src="Acad.webp" alt="academieduclimat" class="project-thumb">
+          </div>
+          <div class="project-card-body">
+            <h3 class="project-title">Research project on land artificialisation</h3>
+            <p class="project-desc">Climate Academy, Paris</p>
+            <p class="project-desc">February - June 2024</p>
+            <div class="project-links">
+              <a class="link" href="#" rel="noopener">Live</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section projects container">
+      <h2>Recent research projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-card-media">
+            <img src="bess.jpg" alt="bess" class="project-thumb">
+          </div>
+          <div class="project-card-body">
+            <h3 class="project-title">Analysis of the role of batteries for the renewable energies</h3>
+            <div class="project-links">
+              <a class="link" href="macro.html" rel="noopener">More info</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- exemple supplémentaire -->
+        <article class="project-card">
+          <div class="project-card-media" aria-hidden="true"><div class="thumb">IMG</div></div>
+          <div class="project-card-body">
+            <h3 class="project-title">Autre projet</h3>
+            <p class="project-desc">Description</p>
+            <div class="project-links">
+              <a class="link" href="#" rel="noopener">More info</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- Personal -->
+    <section id="personal" class="section projects container">
+      <h2>Personal</h2>
+      <div class="projects-grid">
+        <!-- Project card (dupliquer pour ajouter des projets) -->
+        <article class="project-card">
+          <div class="project-card-media" aria-hidden="true">
+            <!-- placeholder image -->
+            <div class="thumb">IMG</div>
+          </div>
+          <div class="project-card-body">
+            <h3 class="project-title">Interrail 2024</h3>
+            <div class="project-links">
+              <a class="link" href="macro.html" rel="noopener">More info</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- exemple supplémentaire -->
+        <article class="project-card">
+          <div class="project-card-media" aria-hidden="true"><div class="thumb">IMG</div></div>
+          <div class="project-card-body">
+            <h3 class="project-title">Domaine de la Sérendipité</h3>
+            <p class="project-desc">Description</p>
+            <div class="project-links">
+              <a class="link" href="vin.html" rel="noopener">Website</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+
+    <!-- Contact -->
+    <section id="contact" class="section contact container">
+      <h2>Contact</h2>
+      <form class="contact-form" action="https://formsubmit.co/forel.charlotte@gmail.com" method="POST">
+      <!-- FormSubmit Configuration -->
+      <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+    
+      <label>
+        <span>Nom</span>
+        <input type="text" name="name" required>
+      </label>
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" required>
+      </label>
+      <label>
+      <span>Message</span>
+      <textarea name="message" rows="6" required></textarea>
+    </label>
+    <button class="btn primary" type="submit">Envoyer</button>
+  </form>
+</section>
+
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Charlotte Forel</p>
+      <ul class="social" role="list">
+        <li><a href="https://fr.linkedin.com/in/charlotte-forel-45180b1ab" aria-label="LinkedIn">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

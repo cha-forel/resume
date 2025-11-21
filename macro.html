@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Le rôle des batteries pour les énergies renouvelables</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    :root{
+      --bg:#071028;
+      --panel:#0b1a2b;
+      --accent:#386fd4; /* green */
+      --muted:#9fb4c8;
+      --glass: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.02);
+      --neon: rgba(70,209,155,0.12);
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#041122);color:#e8f6f0;font-family:"Inter",system-ui,Arial;}
+    .app {
+      display:grid;
+      grid-template-columns:280px 1fr;
+      min-height:100vh;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      padding:28px;
+      background:linear-gradient(180deg,var(--panel),#051426);
+      border-right:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      position:sticky; top:0; height:100vh;
+    }
+    .logo{font-weight:700;font-size:18px;color:var(--accent);margin-bottom:14px;}
+    .nav{margin-top:18px;display:flex;flex-direction:column;gap:8px;}
+    .nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;}
+    .nav a.active, .nav a:hover{background:var(--glass);color:#fff;box-shadow:0 4px 18px var(--neon);}
+
+    /* Main content */
+    main{padding:32px 56px;overflow-x:hidden;}
+    .hero{display:flex;gap:24px;align-items:center;margin-bottom:24px;}
+    .hero h1{margin:0;font-size:28px;line-height:1.05;}
+    .hero p{margin:6px 0 0;color:var(--muted);max-width:70%;}
+    .btn{background:linear-gradient(90deg,var(--accent),#2ecf8b);color:#02201a;padding:10px 14px;border-radius:999px;border:none;font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgba(46,207,139,0.12)}
+    .section{padding:42px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+    .kicker{color:var(--muted);font-size:13px;margin-bottom:8px}
+
+    /* Cards */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px;}
+    .card{background:linear-gradient(180deg,var(--glass),var(--glass-2));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* map container */
+    #map{height:480px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+
+    /* timeline canvas */
+    .chart-wrap{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:18px;border-radius:12px}
+
+    /* modal / dossier */
+    .modal {
+      position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(0.9);min-width:300px;max-width:900px;background:linear-gradient(180deg,#071c14,#04121b);border-radius:12px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,0.8);z-index:60;display:none;
+    }
+    .modal.open{display:block;animation:pop .28s ease-out forwards}
+    @keyframes pop{to{transform:translate(-50%,-50%) scale(1)}}
+
+    /* lifecycle svg */
+    .life-wrap{display:flex;align-items:center;justify-content:center;height:320px}
+    .life-svg{width:100%;max-width:780px;height:280px}
+
+    footer{padding:28px;text-align:center;color:var(--muted);font-size:13px}
+    @media (max-width:900px){
+      .app{grid-template-columns:1fr; }
+      .sidebar{position:relative;height:auto;display:flex;flex-direction:row;gap:12px;overflow:auto;padding:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">Batteries & ENR</div>
+      <nav class="nav" id="nav">
+        <a href="#intro" class="active">Introduction</a>
+        <a href="#timeline">Timeline (1990–2025)</a>
+        <a href="#map">Carte mondiale</a>
+        <a href="#dossiers">Types de batteries</a>
+        <a href="#recyclage">Cycle de vie</a>
+        <a href="#conclusion">Conclusion</a>
+      </nav>
+
+      <div style="margin-top:26px">
+        <button id="downloadBtn" class="btn">Télécharger rapport</button>
+      </div>
+    </aside>
+
+    <main>
+      <!-- HERO -->
+      <section id="intro" class="section">
+        <div class="hero">
+          <div>
+            <h1>Le rôle des batteries pour les énergies renouvelables</h1>
+            <p class="small"><strong>Comment les systèmes de stockage par batteries accélèrent-ils l’intégration des ENR et impactent-ils l’économie durable ?</strong></p>
+            <p>Ce dossier synthétique combine données, visualisations et dossiers techniques pour comprendre enjeux techniques, macroéconomiques et géopolitiques des batteries pour les énergies renouvelables.</p>
+            <div style="margin-top:12px"><button class="btn" id="startStory">Lire le rapport</button></div>
+          </div>
+          <div style="flex:1">
+            <div class="card" style="height:150px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start">
+              <div><strong>En bref</strong></div>
+              <div class="small" style="margin-top:8px">BESS, chimie des batteries, chaîne critique des métaux, recyclage et perspectives technologiques.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIMELINE -->
+      <section id="timeline" class="section">
+        <div class="kicker">Évolution des coûts</div>
+        <h2>Coût des batteries (USD/kWh) : 1990 → 2025</h2>
+        <div class="chart-wrap">
+          <canvas id="costChart" height="120"></canvas>
+        </div>
+      </section>
+
+      <!-- MAP -->
+      <section id="map" class="section">
+        <div class="kicker">Géographie des matières</div>
+        <h2>Atlas interactif : lithium, cobalt, nickel</h2>
+        <div id="map"></div>
+        <div class="grid" style="margin-top:12px">
+          <div class="card">
+            <strong>Filtre</strong>
+            <div style="margin-top:8px">
+              <label><input type="radio" name="elem" value="lithium" checked> Lithium</label><br>
+              <label><input type="radio" name="elem" value="cobalt"> Cobalt</label><br>
+              <label><input type="radio" name="elem" value="nickel"> Nickel</label>
+            </div>
+            <div style="margin-top:12px" class="small">Clique sur un pays pour voir production / réserves estimées.</div>
+          </div>
+
+          <div class="card">
+            <strong>Legende</strong>
+            <div class="small" style="margin-top:8px">Ronds = sites majeurs / usines / mines. Choropleth = intensité de production.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOSSIERS -->
+      <section id="dossiers" class="section">
+        <div class="kicker">Dossiers techniques</div>
+        <h2>Chimies et alternatives</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Li-ion (NMC / LFP)</h3>
+            <p class="small">Densité élevée; dominant pour VE & BESS.</p>
+            <div class="project-links">
+              <a class="link" href="liion.html" rel="noopener">More info</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Sodium-ion</h3>
+            <p class="small">Moins cher, éléments abondants.</p>
+            <div class="project-links">
+              <a class="link" href="#" rel="noopener">More info</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Potassium-ion</h3>
+            <p class="small">R&D prometteuse.</p>
+            <div class="project-links">
+              <a class="link" href="#" rel="noopener">More info</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>State-of-the-art</h3>
+            <p class="small">Solid-state, flow batteries, etc.</p>
+            <div class="project-links">
+              <a class="link" href="#" rel="noopener">More info</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECYCLAGE -->
+      <section id="recyclage" class="section">
+        <div class="kicker">Économie circulaire</div>
+        <h2>Cycle de vie et recyclage</h2>
+        <div class="card" style="margin-top:10px">
+          <div class="life-wrap">
+            <!-- Simple SVG animated lifecycle -->
+            <svg class="life-svg" viewBox="0 0 900 260" aria-hidden>
+              <!-- nodes -->
+              <g id="flow">
+                <circle cx="110" cy="130" r="40" fill="none" stroke="#2ecf8b" stroke-width="4" />
+                <text x="110" y="130" text-anchor="middle" dy="6" fill="#e6fff6" font-size="12">Extraction</text>
+
+                <circle cx="330" cy="60" r="36" fill="none" stroke="#46d19b" stroke-width="4" />
+                <text x="330" y="60" text-anchor="middle" dy="6" fill="#e6fff6" font-size="12">Procès</text>
+
+                <circle cx="550" cy="130" r="40" fill="none" stroke="#1bb57a" stroke-width="4" />
+                <text x="550" y="130" text-anchor="middle" dy="6" fill="#e6fff6" font-size="12">Usage</text>
+
+                <circle cx="770" cy="60" r="36" fill="none" stroke="#0f8f5f" stroke-width="4" />
+                <text x="770" y="60" text-anchor="middle" dy="6" fill="#e6fff6" font-size="12">Recyclage</text>
+
+                <!-- arrows -->
+                <path id="p1" d="M150 130 C210 130 250 80 300 80" stroke="rgba(70,209,155,0.25)" fill="none" stroke-width="6" stroke-linecap="round"/>
+                <path id="p2" d="M360 80 C420 80 480 120 520 120" stroke="rgba(70,209,155,0.25)" fill="none" stroke-width="6" stroke-linecap="round"/>
+                <path id="p3" d="M590 120 C650 120 710 80 740 80" stroke="rgba(70,209,155,0.25)" fill="none" stroke-width="6" stroke-linecap="round"/>
+                <path id="p4" d="M800 80 C840 80 860 120 900 120" stroke="rgba(70,209,155,0.08)" fill="none" stroke-width="4" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- conclusion -->
+      <section id="conclusion" class="section">
+        <h2>Conclusions & recommandations</h2>
+        <div class="grid" style="margin-top:12px">
+          <div class="card">
+            <h3>Politique</h3>
+            <p class="small">Harmoniser design de marché pour valoriser flexibilité BESS, soutien gigafactories, stratégie d’approvisionnement responsable.</p>
+          </div>
+          <div class="card">
+            <h3>Technique</h3>
+            <p class="small">Investir en R&D pour chimies alternatives et recyclage ; standardiser modules pour faciliter second life.</p>
+          </div>
+          <div class="card">
+            <h3>Économie</h3>
+            <p class="small">Évaluer effets multiplicateurs, création d’emplois verts et impacts sur prix de l’électricité.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Sources : © Charlotte Forel
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Modal template -->
+  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <button id="closeModal" style="float:right;background:transparent;border:none;color:var(--muted)">✕</button>
+    <div id="modalContent"></div>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/scrollama"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <script>
+    /* -------------------------
+       NAV behaviour
+       -------------------------*/
+    document.querySelectorAll('.nav a').forEach(a=>{
+      a.addEventListener('click', e=>{
+        document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+      });
+    });
+
+    document.getElementById('startStory').addEventListener('click', ()=> {
+      document.querySelector('#timeline').scrollIntoView({behavior:'smooth'});
+    });
+
+    /* -------------------------
+       TIMELINE CHART (Chart.js)
+       Replace `costs` array with fetch from CSV if needed.
+       -------------------------*/
+    const ctx = document.getElementById('costChart').getContext('2d');
+    // Example synthetic data: years 1990..2025, cost falling exponentially
+    const years = Array.from({length:36},(_,i)=>1990+i);
+    const costs = years.map((y,i)=> Math.round(10000 * Math.exp(-0.07*i))/100); // example USD/kWh -> scale down to plausible
+
+    const costChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [{
+          label: 'Coût ($/kWh)',
+          data: costs,
+          tension: 0.22,
+          borderWidth: 2,
+          pointRadius: 2,
+          fill: true,
+          backgroundColor: 'rgba(70,209,155,0.10)',
+          borderColor: 'rgba(70,209,155,0.9)',
+        }]
+      },
+      options: {
+        responsive:true,
+        scales:{
+          y:{
+            beginAtZero:false,
+            ticks:{color:'#cfece0'},
+            title:{display:true,text:'USD/kWh',color:'#9fb4c8'}
+          },
+          x:{ticks:{color:'#9fb4c8'}}
+        },
+        plugins:{legend:{display:false},tooltip:{mode:'index'}}
+      }
+    });
+
+    /* -------------------------
+       LEAFLET MAP (simple)
+       Data: placeholder sites. Replace with real GeoJSON
+       -------------------------*/
+    const map = L.map('map',{zoomControl:true,attributionControl:false}).setView([15,10],2);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18}).addTo(map);
+
+    // sample site points (lat,lon,name, element, value)
+    const sites = [
+      {lat:-23.5,lon:-67.8, name:'Salar de Uyuni (Bolivie)', elem:'lithium', val:400},
+      {lat:-27.0,lon:153.4, name:'Australie (sites)', elem:'lithium', val:380},
+      {lat:11.8,lon:27.5, name:'Katanga (RDC)', elem:'cobalt', val:470},
+      {lat:35.7,lon:104.2, name:'Chine (raffineries)', elem:'nickel', val:320},
+      {lat:-34.6,lon:-58.4, name:'Argentine (Salar)', elem:'lithium', val:290}
+    ];
+
+    const group = L.layerGroup().addTo(map);
+    function drawMap(filter='lithium'){
+      group.clearLayers();
+      sites.filter(s=>s.elem===filter).forEach(s=>{
+        const r = Math.max(6, Math.log(s.val+10)*6);
+        const circle = L.circleMarker([s.lat,s.lon],{
+          radius:r,
+          color:'#1bd08a',
+          fillColor:'#1bd08a',
+          fillOpacity:0.6,
+          weight:1
+        }).addTo(group);
+        circle.bindPopup(`<strong>${s.name}</strong><br>${s.elem} — indice ${s.val}`);
+      });
+    }
+    drawMap();
+
+    document.querySelectorAll('input[name="elem"]').forEach(r=>{
+      r.addEventListener('change', e=>{
+        drawMap(e.target.value);
+      });
+    });
+
+    /* -------------------------
+       DOSSIERS modal content
+       -------------------------*/
+    const dossierContent = {
+      li: `<h3>Li-ion — points clefs</h3>
+           <ul>
+             <li>Efficacité & densité énergétique élevées (VE, BESS)</li>
+             <li>Problèmes : cobalt, approvisionnement, recyclage</li>
+             <li>Solutions : LFP, récupération / second life, gigafactories</li>
+           </ul>`,
+      na: `<h3>Sodium-ion</h3><p>Alternative à lithium — avantages coût et abondance, mais densité inférieure aujourd'hui.</p>`,
+      k: `<h3>Potassium-ion</h3><p>Phase R&D ; promesses pour coûts bas et ressources abondantes.</p>`,
+      ss: `<h3>Solid-State & autres</h3><p>Technologies émergentes visant sécurité & densité, mais industrialisation longue.</p>`
+    };
+
+    document.querySelectorAll('.openDossier').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        const type = e.currentTarget.dataset.type;
+        document.getElementById('modalContent').innerHTML = dossierContent[type] || '<p>À venir</p>';
+        const modal = document.getElementById('modal');
+        modal.classList.add('open');
+      });
+    });
+    document.getElementById('closeModal').addEventListener('click', ()=>{
+      document.getElementById('modal').classList.remove('open');
+    });
+
+    /* -------------------------
+       Simple GSAP animation on lifecycle paths
+       -------------------------*/
+    gsap.from('#p1,#p2,#p3',{strokeDasharray:1000, strokeDashoffset:1000, duration:1.4, stagger:0.18, ease:'power2.out'});
+
+    /* -------------------------
+       Scrollama hook (scrollytelling simple)
+       -------------------------*/
+    const scroller = scrollama();
+    scroller
+      .setup({step: '.section', offset: 0.6, progress: true})
+      .onStepEnter(response => {
+        const id = response.element.id;
+        // highlight nav
+        document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));
+        const link = document.querySelector(`.nav a[href="#${id}"]`);
+        if(link) link.classList.add('active');
+
+        // small triggers
+        if(id === 'timeline'){
+          // pulse the chart
+          gsap.to('#costChart',{duration:0.6,scale:1.02,repeat:1,yoyo:true});
+        }
+      });
+
+    window.addEventListener('resize', scroller.resize);
+
+    /* -------------------------
+       Download button (placeholder)
+       -------------------------*/
+    document.getElementById('downloadBtn').addEventListener('click', ()=> {
+      alert('Générer le PDF depuis votre document final (export Print ou wkhtmltopdf).');
+    });
+
+    /* -------------------------
+       Notes :
+       - Pour connecter de vraies données :
+         * fetch('data/costs_1990_2025.csv').then(r=>r.text()).then(d=>{ parse avec d3.csvParse })
+         * fetch('data/mines.geojson') -> add GeoJSON to leaflet
+       - Remplacer le jeu de données dummy "sites" par un GeoJSON détaillé.
+       -------------------------*/
+  </script>
+</body>
+</html>
